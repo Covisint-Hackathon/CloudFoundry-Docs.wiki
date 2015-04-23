@@ -1,1 +1,1 @@
-&copy;Covisint Corporation. All Rights Reserved.
+&copy; Covisint Corporation. All Rights Reserved.
