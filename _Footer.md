@@ -1,0 +1,1 @@
+&copy;Covisint Corporation. All Rights Reserved.
