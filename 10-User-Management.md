@@ -1,0 +1,81 @@
+## User Management
+
+On a high level, right now there are two types of users in Covisint PaaS:
+* Admin Users
+  Users who have complete access to do user management, application management, service management, quota management, organization and space management	
+* Normal Users
+  These are normal cloud foundry users and their access is completely controlled by the access provided by the admin users.
+
+### Normal User Roles
+Normal users can be given one of the following roles associated with a Particular Organization:
+ * Org Manager 
+   Ability to Administer an organization. Org Manager cannot push Applications
+ * Org Auditor
+   Ability View Org Attributes. Cannot perform any write operations
+
+Following are the roles that can be given at a ```space``` level:
+ * Space manager
+   Ability to manage a particular space
+ * Space Developer
+   Ability to manage applications (start, stop, push, delete), manage services, manage routes.
+ * Space Auditor
+   Read Only Access on the Space. Can view applications, Logs and services.
+
+
+### Creating Admin Users
+
+_Not required presently. Under Construction._
+
+### Creating Normal Users
+
+You need to be an admin user to be able to create Normal Users.
+
+1. Login to Covisint PaaS using your Admin Credentials
+2. Create a user using the following command:
+	```
+	# cf create-user <username> <password>
+	>> cf create-user uglyduckling handsome
+
+	   Creating user uglyduckling as owaism...
+       OK
+
+	   TIP: Assign roles with 'cf set-org-role' and 'cf set-space-role'
+	```
+Now _uglyduckling_ will be able to login to Covisint PaaS using password _handsome_. Though _uglyduckling_ will not be able to do anything as no Org or Space Roles have been set.
+
+### Setting up Organization Roles
+
+Again, you need to be an admin user (or org admin) to be able to do this and you need to be logged in. 
+
+1. Execute the below command:
+
+	```
+	# cf set-org-role <username> <org> <org-role>
+	>> cf set-org-role uglyduckling o OrgAuditor
+
+	Assigning role OrgAuditor to user uglyduckling in org o as owaism...
+	OK
+	```
+
+Now _uglyduckling_ should be able to view the Organization o and all the spaces, apps under it.
+
+### Setting up Space Role
+
+As usual you need to an admin user (or OrgAdmin or SpaceAdmin) to be able to do this and you need to be logged in.
+
+1. Execute the below command:
+	```
+	# cf set-space-role <username> <org> <space> <space-role>
+	>> cf set-space-role uglyduckling o s SpaceAuditor
+	
+	Assigning role SpaceAuditor to user uglyduckling in org o / space s as owaism...
+	OK
+	```
+_uglyduckling_ should have view permissions on the **s** space in **o** org.
+
+### Setup Read-Only Users
+It is always best practice to give the least amount of privileges to get things functionion. Always try to give the ```SpaceAuditor``` role on a particular space to users whom you deem to be read-only user for a set of applications.
+
+### Provide Temporary Deploy\Manage Application Access
+As this is write access that is requested. Create a temporary user and give the user ```SpaceDeveloper``` access. **Remember** to delete the user once the deployment is complete.
+
