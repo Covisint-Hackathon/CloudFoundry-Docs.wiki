@@ -1,25 +1,25 @@
-## User Management
-
 On a high level, right now there are two types of users in Covisint PaaS:
-* Admin Users
+* **Admin Users:**
   Users who have complete access to do user management, application management, service management, quota management, organization and space management	
-* Normal Users
+* **Normal Users:**
   These are normal cloud foundry users and their access is completely controlled by the access provided by the admin users.
 
 ### Normal User Roles
 Normal users can be given one of the following roles associated with a Particular Organization:
- * Org Manager 
+ * **Org Manager:**
    Ability to Administer an organization. Org Manager cannot push Applications
- * Org Auditor
+ * **Org Auditor:***
    Ability View Org Attributes. Cannot perform any write operations
 
 Following are the roles that can be given at a ```space``` level:
- * Space manager
+ * **Space manager:**
    Ability to manage a particular space
- * Space Developer
+ * **Space Developer:**
    Ability to manage applications (start, stop, push, delete), manage services, manage routes.
- * Space Auditor
+ * **Space Auditor:**
    Read Only Access on the Space. Can view applications, Logs and services.
+
+For more details on the roles visit: <https://docs.cloudfoundry.org/concepts/roles.html>
 
 
 ### Creating Admin Users
@@ -77,5 +77,7 @@ _uglyduckling_ should have view permissions on the **s** space in **o** org.
 It is always best practice to give the least amount of privileges to get things functionion. Always try to give the ```SpaceAuditor``` role on a particular space to users whom you deem to be read-only user for a set of applications.
 
 ### Provide Temporary Deploy\Manage Application Access
-As this is write access that is requested. Create a temporary user and give the user ```SpaceDeveloper``` access. **Remember** to delete the user once the deployment is complete.
+1. Create a temporary user 
+2. Give the user ```SpaceDeveloper``` access on the space in which the user is going to deploy\manage an application. 
+3. **Remember** to delete the user once the deployment is complete.
 
