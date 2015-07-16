@@ -43,6 +43,25 @@ You need to be an admin user to be able to create Normal Users.
 	```
 Now _uglyduckling_ will be able to login to Covisint PaaS using password _handsome_. Though _uglyduckling_ will not be able to do anything as no Org or Space Roles have been set.
 
+### Deleting Admin Users
+
+_Not required presently. Under Construction._
+
+### Deleting Normal Users
+
+1. Login to Covisint PaaS using your Admin Credentials
+2. Delete the user using following commands
+
+   ```
+   # cf delete-user <username>
+   >> cf delete-user uglyduckling
+
+	Really delete the user uglyduckling?> y
+	Deleting user uglyduckling as owaism...
+	OK
+	```
+
+
 ### Setting up Organization Roles
 
 Again, you need to be an admin user (or org admin) to be able to do this and you need to be logged in. 
